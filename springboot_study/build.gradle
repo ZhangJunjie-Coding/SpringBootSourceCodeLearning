@@ -1,0 +1,33 @@
+plugins {
+    id 'java'
+}
+
+group 'com.zhang'
+version '2.5.16-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.7.0'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.7.0'
+    implementation(project(":spring-boot-project:spring-boot")) {
+        exclude group: 'org.springframework.security'
+    }
+//    implementation(project(":spring-boot-project:spring-boot-starters:spring-boot-starter-actuator"))
+//    implementation(project(":spring-boot-project:spring-boot-starters:spring-boot-starter-security"))
+    implementation(project(":spring-boot-project:spring-boot-starters:spring-boot-starter-web")) {
+        exclude group: "org.hibernate.validator"
+    }
+    implementation(project(":spring-boot-project:spring-boot-starters:spring-boot-starter-test"))
+    implementation("org.springframework:spring-context")
+    implementation("org.springframework:spring-core")
+    implementation(enforcedPlatform(project(path: ":spring-boot-project:spring-boot-parent")))
+    implementation(project(":spring-boot-project:spring-boot-devtools"))
+
+}
+
+test {
+    useJUnitPlatform()
+}
