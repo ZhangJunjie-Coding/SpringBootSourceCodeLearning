@@ -200,9 +200,9 @@ public class ApplicationConversionService extends FormattingConversionService {
 	 * ConversionService, e.g. being a {@link ConfigurableConversionService})
 	 * @throws ClassCastException if the given FormatterRegistry could not be cast to a
 	 * ConversionService
-	 */
+	 */ // 配置一下默认的converter和formatter
 	public static void configure(FormatterRegistry registry) {
-		DefaultConversionService.addDefaultConverters(registry);
+		DefaultConversionService.addDefaultConverters(registry);// 注册一些默认的转换器
 		DefaultFormattingConversionService.addDefaultFormatters(registry);
 		addApplicationFormatters(registry);
 		addApplicationConverters(registry);
